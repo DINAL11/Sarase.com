@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarase - Trending Fashion from Surat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Floating clothes animation */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.08;
+            overflow: hidden;
+        }
+
+        .cloth-icon {
+            position: absolute;
+            font-size: 3rem;
+            animation: float 20s infinite ease-in-out;
+            color: #ff6b35;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-50px) rotate(10deg); }
+            50% { transform: translateY(-100px) rotate(-10deg); }
+            75% { transform: translateY(-50px) rotate(5deg); }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            padding: 1rem 5%;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a:hover {
+            transform: scale(1.1);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(255,107,53,0.05) 0%, rgba(247,147,30,0.05) 100%);
+            padding: 2rem 5%;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .launching-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            padding: 1rem 3rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+            animation: pulse 2s infinite;
+            margin: 2rem 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 12px 30px rgba(255, 107, 53, 0.6);
+            }
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: #ff6b35;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            margin: 1rem auto;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, rgba(255,107,53,0.03) 0%, rgba(247,147,30,0.03) 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+            border-color: #ff6b35;
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        /* Mission Section */
+        .mission {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+        }
+
+        .mission .section-title {
+            color: white;
+        }
+
+        .mission .section-title::after {
+            background: white;
+        }
+
+        .mission-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.3rem;
+            line-height: 1.9;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 5%;
+            background: white;
+            text-align: center;
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 2;
+        }
+
+        .contact-info strong {
+            color: #ff6b35;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 1rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .launching-badge {
+                font-size: 1.3rem;
+                padding: 0.8rem 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background -->
+    <div class="floating-bg" id="floatingBg"></div>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">SARASE</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#mission">Mission</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>SARASE</h1>
+            <p class="tagline">Bringing Trending Fashion to Gujarat & Beyond</p>
+            <div class="launching-badge">✨ LAUNCHING SOON ✨</div>
+            <p style="font-size: 1.2rem; color: #777; margin-top: 1.5rem;">
+                Your destination for the latest trending clothes and exclusive custom embroidery designs
+            </p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Sarase</h2>
+        <div class="about-content">
+            <p>
+                Welcome to <strong style="color: #ff6b35;">Sarase</strong> - your trusted fashion partner bringing the latest trending clothes to Surat, Gujarat, and soon across India! We carefully curate the most stylish and in-demand clothing pieces that resonate with your taste and lifestyle.
+            </p>
+            <p style="margin-top: 1.5rem;">
+                Starting with today's hottest trends, we're building a brand that understands what you love to wear. And that's just the beginning - our vision includes launching exclusive custom embroidery collections that will showcase the rich cultural heritage of Gujarat with a modern twist.
+            </p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">What We Offer</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">👔</div>
+                <h3>Trending Styles</h3>
+                <p>Handpicked collection of the latest trending clothes that everyone is talking about</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Custom Embroidery</h3>
+                <p>Exclusive custom embroidered designs coming soon - unique pieces you won't find anywhere else</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Quality First</h3>
+                <p>Every piece is selected with care to ensure you get the best quality and style</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💝</div>
+                <h3>For Gujarat</h3>
+                <p>Specially curated for the vibrant tastes of Gujarat, with plans to serve all of India</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission" id="mission">
+        <h2 class="section-title">Our Mission</h2>
+        <div class="mission-content">
+            <p>
+                At Sarase, our mission is to make trending fashion accessible to everyone in Gujarat and across India. We believe that great style shouldn't be complicated - it should be exciting, affordable, and reflect who you are.
+            </p>
+            <p style="margin-top: 1.5rem;">
+                We're committed to building a brand that celebrates both modern trends and traditional craftsmanship. Our upcoming custom embroidery line will blend the timeless art of embroidery with contemporary designs, creating pieces that are truly one-of-a-kind.
+            </p>
+            <p style="margin-top: 1.5rem; font-weight: bold; font-size: 1.4rem;">
+                Join us on this fashion journey as we bring the best of style to your wardrobe! 🚀
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-info">
+            <p><strong>Location:</strong> Surat, Gujarat, India</p>
+            <p><strong>Coming Soon:</strong> Online store with delivery across India</p>
+            <p style="margin-top: 2rem; font-size: 1.3rem; color: #ff6b35; font-weight: bold;">
+                Stay tuned for our grand launch! 🎉
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Sarase. All Rights Reserved. | Bringing Fashion to Life</p>
+    </footer>
+
+    <script>
+        // Create floating clothes icons
+        const floatingBg = document.getElementById('floatingBg');
+        const icons = ['👕', '👔', '👗', '🧥', '👚', '🎽', '👘', '🥻'];
+        
+        function createFloatingIcon() {
+            const icon = document.createElement('div');
+            icon.className = 'cloth-icon';
+            icon.textContent = icons[Math.floor(Math.random() * icons.length)];
+            icon.style.left = Math.random() * 100 + '%';
+            icon.style.top = Math.random() * 100 + '%';
+            icon.style.animationDelay = Math.random() * 5 + 's';
+            icon.style.animationDuration = (15 + Math.random() * 10) + 's';
+            floatingBg.appendChild(icon);
+        }
+
+        // Create multiple floating icons
+        for (let i = 0; i < 15; i++) {
+            createFloatingIcon();
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
